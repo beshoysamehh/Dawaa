@@ -94,13 +94,21 @@ form button{font:inherit;font-weight:600;border:0;border-radius:99px;padding:8px
 .done{margin-top:8px;font-weight:600;color:var(--coral)}
 .log{height:150px;overflow:auto;padding:12px 16px;font-size:15px;color:var(--mint);line-height:1.9}
 .clip{cursor:pointer;border:2px solid var(--mint);border-radius:99px;padding:4px 14px;white-space:nowrap}.clip input{display:none}.tgst{margin-top:8px;font-weight:600;color:#b8860b}
+.tech .sub{opacity:.85}
+.sys{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:30px}
+.card{background:#fff;border:2px solid var(--ink);border-radius:20px;padding:24px 26px;display:flex;flex-direction:column;gap:8px;box-shadow:6px 6px 0 var(--mint)}
+.card small{color:var(--coral);font-weight:600;font-size:15px}
+.card h3{font-family:Lalezar;font-weight:400;font-size:30px;line-height:1.2}
+.card p{font-size:17px;flex:1;margin-bottom:8px}
+.card .btn{align-self:flex-start;border-color:var(--ink);padding:8px 22px;font-size:16px}
+.card .btn:hover{background:var(--ink);color:var(--paper)}
 .note{margin-top:22px;font-size:15px;opacity:.7;max-width:46em}
 footer{background:var(--ink);color:var(--mint);text-align:center;padding:26px;font-size:15px;border-top:1px solid rgba(255,255,255,.12)}
 
 @media(max-width:820px){
 .hero .wrap>div:last-child{grid-template-columns:1fr}nav{margin-bottom:30px}nav a{display:none}
 .pockets{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.pocket{font-size:12.5px}
-.grid{grid-template-columns:1fr}.feed{height:300px}
+.grid,.sys{grid-template-columns:1fr}.feed{height:300px}
 section{padding:60px 0}
 }
 @media(prefers-reduced-motion:reduce){.msg,.b,.tg{animation:none;opacity:1;transform:none}html{scroll-behavior:auto}.pill{transition:none}}
@@ -112,7 +120,7 @@ section{padding:60px 0}
 <div class="wrap">
  <nav>
   <div class="brand"><span class="cross" aria-hidden="true"></span>دواء</div>
-  <div><a href="#flow">إزاي بتحجز</a><a href="#demo">احجز دواءك</a></div>
+  <div><a href="#flow">إزاي بتحجز</a><a href="#demo">احجز دواءك</a><a href="#tech">المشروع</a></div>
  </nav>
  <div>
   <div>
@@ -177,6 +185,39 @@ section{padding:60px 0}
 </div>
 </section>
 
+<section class="tech" id="tech">
+<div class="wrap">
+ <h2>الأنظمة اللي شغالة ورا الموقع</h2>
+ <p class="sub">المشروع مبني على ثلاث workflows على n8n، وشيت واحد على Google Sheets. تقدر تحمّلهم وتجرّبهم بنفسك.</p>
+ <div class="sys">
+  <article class="card">
+   <small>واتساب وتيليجرام</small>
+   <h3>Dawaa Beshoo</h3>
+   <p>بيستقبل رسايل العملاء على واتساب، نص أو صورة. Gemini يقرأ أسماء الأدوية والكميات، والـ workflow يقارنها بالكتالوج في الشيت ويحجزها تلقائياً. لو الطلب غير واضح أو الدواء محتاج مراجعة، بيوصل للصيدلي على تيليجرام بأزرار موافقة ورفض، وقراره بيحدّث الحجز والمخزون.</p>
+   <a class="btn" href="workflows-public/Dawaa%20Beshoo.json" download>تحميل الـ workflow</a>
+  </article>
+  <article class="card">
+   <small>الموقع</small>
+   <h3>Dawaa Web Chat</h3>
+   <p>نفس منطق الحجز، بس للطلبات اللي جاية من الصفحة دي. بيستقبل الطلب أو الصورة من الموقع ويرد عليه، وفيه نقطة تانية بتعرض حالة الحجز من الشيت، فالزائر يشوف قرار الصيدلي أول بأول.</p>
+   <a class="btn" href="workflows-public/Dawaa_Web_Chat.json" download>تحميل الـ workflow</a>
+  </article>
+  <article class="card">
+   <small>المراقبة والمتابعة</small>
+   <h3>Error handling</h3>
+   <p>بيسجل أي عطل في شيت وينبّه الصيدلي على تيليجرام، والأعطال الحرجة بتوصل بإيميل. وكمان كل 15 دقيقة بيلغي الحجوزات اللي عدّى وقتها، وكل يوم الساعة 10 بالليل بيجمّع ملخص النواقص.</p>
+   <a class="btn" href="workflows-public/Error%20handling.json" download>تحميل الـ workflow</a>
+  </article>
+  <article class="card">
+   <small>قاعدة البيانات</small>
+   <h3>شيت Google Sheets</h3>
+   <p>فيه تبويبين: Catalog للأدوية وأسعارها ومخزونها، وReservations لكل الحجوزات وحالتها. النسخة اللي هنا من غير بيانات العملاء.</p>
+   <a class="btn" href="sheet/Dawaa_Sheet.xlsx" download>تحميل الشيت</a>
+  </article>
+ </div>
+</div>
+</section>
+
 <footer>دواء &middot; احجز دواءك واستلمه من الصيدلية</footer>
 
 <script>
@@ -196,7 +237,7 @@ pk.forEach(p=>p.onclick=()=>show(+p.dataset.i));show(0);
 
 /* ===== الإعدادات ===== */
 const API="https://grain-thrash-exact.ngrok-free.dev/webhook";   /* رابط n8n الحقيقي */
-const QUICK=[];   /* أسماء أدوية من الكتالوج بتاعك كاقتراحات، مثال: ["Panadol Extra","Congestal"] */
+const QUICK=["Panadol","Brufen","Augmentin","Antinal","Concor"];   /* أسماء من عمود name في شيت Catalog */
 const H={"Content-Type":"application/json","ngrok-skip-browser-warning":"1"};
 let sid,busy=false,timer;
 function add(cls,txt){const d=document.createElement("div");d.className="b "+cls;d.textContent=txt;$("#chat").append(d);$("#chat").scrollTop=1e5}
